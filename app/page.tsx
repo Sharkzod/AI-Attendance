@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Camera, Users, Clock, BarChart3, UserPlus, Trash2, Eye, Calendar, CheckCircle, XCircle, AlertCircle, Info, Smartphone, Monitor, Tablet } from 'lucide-react';
+import { Camera, Users, Clock, BarChart3, UserPlus, Trash2, Calendar, CheckCircle, XCircle, AlertCircle, Info, } from 'lucide-react';
 
 // Type definitions
 interface User {
