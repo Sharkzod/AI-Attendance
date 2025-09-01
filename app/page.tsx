@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Camera, Users, Clock, BarChart3, UserPlus, Trash2, Calendar, CheckCircle, XCircle, AlertCircle, Info, } from 'lucide-react';
+import { Camera, Users, Clock, BarChart3, UserPlus, Trash2, Eye, Calendar, CheckCircle, XCircle, AlertCircle, Info, Smartphone, Monitor, Tablet } from 'lucide-react';
 
 // Type definitions
 interface User {
@@ -57,9 +57,7 @@ const AttendanceSystem: React.FC = () => {
   const [message, setMessage] = useState<string>('');
   const [showCamera, setShowCamera] = useState<boolean>(false);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
-  const [cameraMode, setCameraMode] = useState<'attendance' | 'register'>('attendance');
   const [cameraReady, setCameraReady] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
   
   // Registration form state
   const [registrationForm, setRegistrationForm] = useState<RegistrationForm>({
@@ -76,16 +74,7 @@ const AttendanceSystem: React.FC = () => {
 
   // Check if device is mobile
   useEffect(() => {
-    const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkIsMobile();
-    window.addEventListener('resize', checkIsMobile);
-    
-    return () => {
-      window.removeEventListener('resize', checkIsMobile);
-    };
+    // Device detection removed as it's not being used
   }, []);
 
   // Fetch data functions
@@ -127,7 +116,6 @@ const AttendanceSystem: React.FC = () => {
 
   // Camera functions
   const startCamera = useCallback(async (mode: 'attendance' | 'register' = 'attendance'): Promise<void> => {
-    setCameraMode(mode);
     setShowCamera(true);
     setCapturedImage(null);
     setCameraReady(false);
@@ -536,7 +524,7 @@ const AttendanceSystem: React.FC = () => {
             {/* Recent Attendance */}
             {attendance.length > 0 && (
               <div className="bg-gray-800 rounded-xl p-4 sm:p-6 mt-6 shadow-xl">
-                <h3 className="text-lg sm:text-xl font-semibold mb-4">Today's Attendance</h3>
+                <h3 className="text-lg sm:text-xl font-semibold mb-4">Today&apos;s Attendance</h3>
                 <div className="space-y-3 max-h-60 overflow-y-auto">
                   {attendance.slice(0, 5).map((record) => (
                     <div key={record._id} className="flex items-center justify-between bg-gray-700 rounded-lg p-3 sm:p-4">
@@ -812,7 +800,7 @@ const AttendanceSystem: React.FC = () => {
               <div className="p-4 sm:p-6 border-b border-gray-700">
                 <h3 className="text-lg sm:text-xl font-semibold flex items-center">
                   <Calendar className="mr-2" size={20} />
-                  Today's Attendance Records
+                  Today&apos;s Attendance Records
                 </h3>
               </div>
               
