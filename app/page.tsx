@@ -70,7 +70,7 @@ const AttendanceSystem: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
-  const API_BASE = 'http://localhost:8000';
+  const API_BASE = 'https://ai-attendance-backend-vx4s.onrender.com';
 
   // Check if device is mobile
   useEffect(() => {
